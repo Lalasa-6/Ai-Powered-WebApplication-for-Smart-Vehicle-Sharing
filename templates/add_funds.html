@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Add Funds - Ridezipp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="payment-section">
+        <h2 class="text-center text-gold mb-4">Add Funds to Rewards</h2>
+        
+        <div class="mb-4">
+            <h3 class="text-gold">Add Reward Points</h3>
+            <p class="text-off-white">Add funds to your reward points account for future use</p>
+        </div>
+        
+        <div class="qr-code">
+            <img src="{{ url_for('static', filename='qr.png') }}" alt="Payment QR Code" style="width: 100%;">
+        </div>
+        
+        <div class="text-left" style="max-width: 600px; margin: 0 auto;">
+            <h4 class="text-gold mb-3">How to Add Funds:</h4>
+            <ol class="text-off-white">
+                <li>Enter the amount you want to add (₹1 = 1 reward point)</li>
+                <li>Scan the QR code above using any UPI app</li>
+                <li>Pay the entered amount</li>
+                <li>Enter your transaction ID below</li>
+                <li>Optionally upload a payment screenshot</li>
+                <li>Click "Add Funds" - points will be added automatically</li>
+            </ol>
+        </div>
+        
+        <form method="POST" action="{{ url_for('add_funds') }}" enctype="multipart/form-data" class="mt-4">
+            <div class="form-group">
+                <label for="amount" class="form-label">Amount (₹)</label>
+                <input type="number" id="amount" name="amount" class="form-control" placeholder="Enter amount to add" min="1" step="1" required>
+                <small class="text-muted">₹1 = 1 reward point</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="transaction_id" class="form-label">Transaction ID *</label>
+                <input type="text" id="transaction_id" name="transaction_id" class="form-control" placeholder="Enter your UPI transaction ID" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="transaction_screenshot" class="form-label">Payment Screenshot (Optional)</label>
+                <input type="file" id="transaction_screenshot" name="transaction_screenshot" class="form-control" accept="image/*">
+                <small class="text-muted">Upload a screenshot of your payment for record keeping</small>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Add Funds</button>
+        </form>
+        
+        <div class="alert alert-success mt-4">
+            <strong>Note:</strong> Funds are added automatically without verification. 1₹ = 1 reward point.
+        </div>
+    </div>
+</div>
+{% endblock %}

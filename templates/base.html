@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ridezipp - Premium Ride Sharing{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="navbar-brand">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Ridezipp" class="navbar-logo">
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
+            <li><a href="{{ url_for('help') }}" class="nav-link">Help</a></li>
+            <li><a href="{{ url_for('create_ride_page') }}" class="nav-link">Create Ride</a></li>
+            <li><a href="{{ url_for('rewards') }}" class="nav-link">Rewards</a></li>
+            <li><a href="{{ url_for('add_funds_page') }}" class="nav-link">Add Funds</a></li>
+            <li><a href="{{ url_for('history') }}" class="nav-link">History</a></li>
+            <li class="profile-dropdown">
+                <img src="{{ url_for('static', filename='uploads/' + user.profile_picture) }}" alt="Profile" class="profile-pic" onclick="toggleDropdown()">
+                <div class="dropdown-menu" id="profileDropdown">
+                    <a href="{{ url_for('profile') }}" class="dropdown-item">View Profile</a>
+                    <a href="{{ url_for('logout') }}" class="dropdown-item">Logout</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="container">
+                        <div class="message message-success">{{ message }}</div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        function toggleDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('profileDropdown');
+            const profilePic = document.querySelector('.profile-pic');
+            
+            if (!profilePic.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

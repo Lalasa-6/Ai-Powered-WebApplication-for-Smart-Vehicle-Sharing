@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Cancel Booking - Ridezipp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2 class="text-center text-gold mb-4">Cancel Booking</h2>
+        
+        <div class="mb-4">
+            <h3 class="text-gold">Booking Details</h3>
+            <p class="text-off-white">{{ booking.from_location }} → {{ booking.to_location }}</p>
+            <p class="text-off-white">{{ booking.date }} at {{ booking.time }}</p>
+            <p class="text-gold">Total Amount: ₹{{ "%.2f"|format(booking.total_amount) }}</p>
+            <p class="text-off-white">Passengers: {{ booking.passengers_count }}</p>
+        </div>
+        
+        <div class="alert alert-error">
+            <h4 class="text-gold mb-3">Cancellation Terms & Conditions</h4>
+            <ul class="text-off-white">
+                <li>If payment is confirmed, <strong>75% of the booking amount will be refunded as reward points</strong></li>
+                <li>Refund points can be redeemed to your bank account later</li>
+                <li>Cancellation is irreversible once confirmed</li>
+                <li>Seats will be made available for other passengers</li>
+                <li>Refund processing may take up to 24 hours</li>
+            </ul>
+        </div>
+        
+        {% if booking.payment_status == 'Confirmed' %}
+            <div class="alert alert-success">
+                <strong>Refund Amount:</strong> {{ "%.0f"|format(booking.total_amount * 0.75) }} reward points will be added to your account
+            </div>
+        {% else %}
+            <div class="alert alert-error">
+                <strong>Note:</strong> No refund will be provided as payment is not confirmed
+            </div>
+        {% endif %}
+        
+        <form method="POST" action="{{ url_for('cancel_booking', booking_id=booking.id) }}">
+            <div class="form-group">
+                <label class="form-check">
+                    <input type="checkbox" name="terms_agreed" class="form-check-input" required>
+                    <span class="form-check-label text-off-white">
+                        I have read and agree to the cancellation terms and conditions
+                    </span>
+                </label>
+            </div>
+            
+            <div class="d-flex gap-3">
+                <button type="submit" class="btn btn-primary">Confirm Cancellation</button>
+                <a href="{{ url_for('history') }}" class="btn btn-secondary">Keep Booking</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

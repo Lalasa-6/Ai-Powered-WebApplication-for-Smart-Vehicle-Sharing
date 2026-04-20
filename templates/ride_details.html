@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Ride Details - Ridezipp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="ride-header mb-4">
+            <div>
+                <h2 class="text-gold">{{ ride.from_location }} → {{ ride.to_location }}</h2>
+                <p class="text-off-white">Driver: {{ ride.driver_full_name }}</p>
+            </div>
+            <div class="text-right">
+                <div class="ride-price">₹{{ "%.2f"|format(ride.price_per_seat) }}/seat</div>
+                <div class="text-muted">{{ ride.date }} at {{ ride.time }}</div>
+            </div>
+        </div>
+        
+        <div class="ride-details mb-4">
+            <div class="ride-detail">
+                <div class="ride-detail-label">Vehicle Type</div>
+                <div class="ride-detail-value">{{ ride.vehicle_type }}</div>
+            </div>
+            <div class="ride-detail">
+                <div class="ride-detail-label">Total Seats</div>
+                <div class="ride-detail-value">{{ ride.total_seats }}</div>
+            </div>
+            <div class="ride-detail">
+                <div class="ride-detail-label">Available Seats</div>
+                <div class="ride-detail-value">{{ ride.available_seats }}</div>
+            </div>
+            <div class="ride-detail">
+                <div class="ride-detail-label">Price per Seat</div>
+                <div class="ride-detail-value">₹{{ "%.2f"|format(ride.price_per_seat) }}</div>
+            </div>
+        </div>
+
+        {% if ride.available_seats > 0 %}
+            <form method="POST" action="{{ url_for('book_ride', ride_id=ride.id) }}">
+                <div class="form-group">
+                    <label for="passengers_count" class="form-label">Number of Passengers</label>
+                    <select id="passengers_count" name="passengers_count" class="form-control" required onchange="updatePassengerForms()">
+                        <option value="">Select passengers</option>
+                        {% for i in range(1, ride.available_seats + 1) %}
+                            <option value="{{ i }}">{{ i }} Passenger{% if i > 1 %}s{% endif %}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div id="passengerForms"></div>
+                
+                <div class="text-right">
+                    <button type="submit" class="btn btn-primary" id="bookButton" style="display: none;">Proceed to Booking</button>
+                </div>
+            </form>
+        {% else %}
+            <div class="alert alert-error">This ride is fully booked.</div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function updatePassengerForms() {
+        const count = document.getElementById('passengers_count').value;
+        const container = document.getElementById('passengerForms');
+        const bookButton = document.getElementById('bookButton');
+        
+        container.innerHTML = '';
+        
+        if (count) {
+            for (let i = 0; i < count; i++) {
+                const passengerDiv = document.createElement('div');
+                passengerDiv.className = 'card mb-3';
+                passengerDiv.innerHTML = `
+                    <h4 class="text-gold mb-3">Passenger ${i + 1}</h4>
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" name="passenger_name_${i}" class="form-control" placeholder="Enter passenger name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Gender</label>
+                            <select name="passenger_gender_${i}" class="form-control" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(passengerDiv);
+            }
+            bookButton.style.display = 'inline-block';
+        } else {
+            bookButton.style.display = 'none';
+        }
+    }
+</script>
+{% endblock %}

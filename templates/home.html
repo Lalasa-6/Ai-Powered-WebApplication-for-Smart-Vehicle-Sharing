@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Ridezipp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="search-form">
+        <h2 class="text-center text-gold mb-4">Find Your Perfect Ride</h2>
+        <form method="POST" action="{{ url_for('search_rides') }}">
+            <div class="search-grid">
+                <div class="form-group autocomplete">
+                    <label for="from_location" class="form-label">From</label>
+                    <input type="text" id="from_location" name="from_location" class="form-control" placeholder="Enter departure city" required autocomplete="off">
+                    <div class="autocomplete-items" id="fromSuggestions"></div>
+                </div>
+                
+                <div class="form-group autocomplete">
+                    <label for="to_location" class="form-label">To</label>
+                    <input type="text" id="to_location" name="to_location" class="form-control" placeholder="Enter destination city" required autocomplete="off">
+                    <div class="autocomplete-items" id="toSuggestions"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="date" class="form-label">Date</label>
+                    <input type="date" id="date" name="date" class="form-control" required>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Search Ride</button>
+        </form>
+    </div>
+
+    <div class="grid grid-3">
+        <div class="card text-center">
+            <h3 class="text-gold mb-3">Premium Service</h3>
+            <p class="text-off-white">Experience luxury ride sharing with our premium vehicles and verified drivers.</p>
+        </div>
+        
+        <div class="card text-center">
+            <h3 class="text-gold mb-3">Safe & Secure</h3>
+            <p class="text-off-white">Your safety is our priority with background-checked drivers and secure payment system.</p>
+        </div>
+        
+        <div class="card text-center">
+            <h3 class="text-gold mb-3">Earn Rewards</h3>
+            <p class="text-off-white">Get 2% reward points on every ride and redeem them for future travel.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const cities = {{ cities|tojson }};
+
+    function setupAutocomplete(inputId, suggestionsId) {
+        const input = document.getElementById(inputId);
+        const suggestions = document.getElementById(suggestionsId);
+        
+        input.addEventListener('input', function() {
+            const value = this.value.toLowerCase();
+            suggestions.innerHTML = '';
+            
+            if (value.length < 2) {
+                suggestions.style.display = 'none';
+                return;
+            }
+            
+            const matches = cities.filter(city => 
+                city.toLowerCase().startsWith(value)
+            ).slice(0, 5);
+            
+            if (matches.length > 0) {
+                suggestions.style.display = 'block';
+                matches.forEach(city => {
+                    const div = document.createElement('div');
+                    div.textContent = city;
+                    div.addEventListener('click', function() {
+                        input.value = city;
+                        suggestions.innerHTML = '';
+                        suggestions.style.display = 'none';
+                    });
+                    suggestions.appendChild(div);
+                });
+            } else {
+                suggestions.style.display = 'none';
+            }
+        });
+        
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!input.contains(e.target) && !suggestions.contains(e.target)) {
+                suggestions.style.display = 'none';
+            }
+        });
+    }
+
+    // Set minimum date to today
+    document.getElementById('date').min = new Date().toISOString().split('T')[0];
+    
+    // Setup autocomplete for both fields
+    setupAutocomplete('from_location', 'fromSuggestions');
+    setupAutocomplete('to_location', 'toSuggestions');
+</script>
+{% endblock %}

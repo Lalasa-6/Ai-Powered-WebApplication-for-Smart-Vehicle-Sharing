@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Rewards - Ridezipp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="rewards-summary">
+        <h2 class="text-gold">Your Reward Points</h2>
+        <div class="total-points">{{ total_rewards }}</div>
+        <p class="text-off-white">Total points earned from your rides</p>
+        <div class="text-muted mt-3">
+            <small>You earn 2% of your ride amount as reward points on every completed ride.</small>
+        </div>
+        
+        <div class="mt-4">
+            <div class="d-flex gap-3 justify-content-center">
+                <a href="{{ url_for('add_funds_page') }}" class="btn btn-primary">Add Funds</a>
+                {% if total_rewards >= 100 %}
+                    <a href="{{ url_for('withdraw_funds_page') }}" class="btn btn-secondary">Withdraw to Bank</a>
+                {% endif %}
+            </div>
+            {% if total_rewards < 100 %}
+                <p class="text-muted text-center mt-2">Minimum 100 points required for withdrawal</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="rewards-list">
+        <h3 class="text-gold mb-3">Reward History</h3>
+        {% if rewards %}
+            {% for reward in rewards %}
+                <div class="reward-item">
+                    <div>
+                        <div class="text-gold">+{{ reward.points_earned }} points</div>
+                        <div class="text-muted">{{ reward.from_location }} → {{ reward.to_location }}</div>
+                        <div class="text-muted">{{ reward.date }}</div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-muted">{{ reward.created_at }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="card text-center">
+                <h4 class="text-gold mb-3">No Rewards Yet</h4>
+                <p class="text-off-white">Start booking rides to earn reward points!</p>
+                <a href="{{ url_for('home') }}" class="btn btn-primary mt-3">Find a Ride</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <div class="card mt-4">
+        <h3 class="text-gold mb-3">How Rewards Work</h3>
+        <ul class="text-off-white">
+            <li>Earn 2% of your total ride amount as reward points</li>
+            <li>Points are awarded after your ride is completed</li>
+            <li>Points are calculated based on the actual amount paid</li>
+            <li>Future redemption options will be available</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

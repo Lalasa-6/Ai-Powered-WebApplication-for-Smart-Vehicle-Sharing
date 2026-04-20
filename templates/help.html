@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Help - Ridezipp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="help-container">
+        <h2 class="text-center text-gold mb-4">Help Center</h2>
+        <p class="text-center text-off-white mb-4">Click on any question to see the answer</p>
+        
+        <div class="faq-questions">
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                How do I create an account on Ridezipp?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                To create an account, click on "Sign Up" from the login page. Fill in all required fields including email, username, full name, phone number, age, gender, and upload a profile picture. All fields are mandatory.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                How do I book a ride?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                From the home page, enter your departure city, destination city, and travel date. Click "Search Ride" to see available rides. Click on a ride to view details and book seats by providing passenger information.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                How does the payment system work?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                After booking, you'll be directed to a payment page with a QR code. Scan the QR code with any UPI app to pay the amount. Then enter the transaction ID and optionally upload a payment screenshot for verification.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                When are seat numbers allocated?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Seat numbers are allocated automatically exactly one hour before the ride's start time. This allows all confirmed bookings to be processed together while applying gender adjacency rules.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                How do reward points work?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                You earn 2% of your total payment amount as reward points for every completed ride. Points are awarded after the ride is completed and can be viewed in the Rewards section.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                How do I create a ride as a driver?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Click on "Create Ride" from the navigation menu. Fill in the route details, date, time, price per seat, vehicle type, and upload your driving license. Your ride will be visible to users until one hour before departure or until all seats are booked.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                What are the seat allocation rules?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Passengers from the same account are seated together when possible. Male and female passengers from different accounts are never seated adjacent to each other. Seat allocation follows vehicle structure: 5-seater has seats 1-4, 7-seater has seats 1-6.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                How do I verify payments as a driver?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Go to your History page and click "View Bookings" for your ride. You'll see pending payments with transaction IDs and screenshots. Check your UPI app and confirm or reject payments manually.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                Can I cancel a booking?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Booking cancellation is not available in the current MVP. Once a booking is made, it cannot be cancelled through the system.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                What cities are available?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Ridezipp currently supports all major Indian cities including Hyderabad, Delhi, Mumbai, Bangalore, Chennai, Kolkata, Pune, and many more. The autocomplete feature will show available cities as you type.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                Is my payment information secure?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Yes, all payments are processed through UPI apps, and we only store transaction IDs for verification purposes. No sensitive payment information is stored on our servers.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                How do I contact support?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                For support, you can use this help center or check the FAQ section. For urgent issues, please email support@ridezipp.com.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                What happens if a driver rejects my payment?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                If a driver rejects your payment, the booking status becomes "Failed" and the seats become available again for other users. You may need to make a new booking.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                Can I edit my profile information?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Profile editing is not available in the current MVP. Your profile information remains as provided during signup.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                How are drivers verified?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Drivers must upload their driving license when creating a ride. This helps ensure driver authenticity and safety for passengers.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                What if I forget my password?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Password reset functionality is not available in the current MVP. Please keep your password secure. If you forget it, you may need to create a new account.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                Can I book multiple seats for different people?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Yes, you can book multiple seats for different passengers. You'll need to provide name and gender details for each passenger during the booking process.
+            </div>
+            
+            <div class="faq-question" onclick="toggleAnswer(this)">
+                How do I logout?
+            </div>
+            <div class="faq-answer" style="display: none;">
+                Click on your profile picture in the top navigation bar and select "Logout" from the dropdown menu. This will clear your session and return you to the login page.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleAnswer(questionElement) {
+        const answer = questionElement.nextElementSibling;
+        const allAnswers = document.querySelectorAll('.faq-answer');
+        const allQuestions = document.querySelectorAll('.faq-question');
+        
+        // Close all other answers
+        allAnswers.forEach(a => {
+            if (a !== answer) {
+                a.style.display = 'none';
+            }
+        });
+        
+        // Toggle current answer
+        if (answer.style.display === 'none') {
+            answer.style.display = 'block';
+        } else {
+            answer.style.display = 'none';
+        }
+    }
+</script>
+{% endblock %}

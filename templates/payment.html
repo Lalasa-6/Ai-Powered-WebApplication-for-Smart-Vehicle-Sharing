@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Payment - Ridezipp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="payment-section">
+        <h2 class="text-gold mb-4">Complete Your Payment</h2>
+        
+        <div class="mb-4">
+            <h3 class="text-gold">Booking Details</h3>
+            <p class="text-off-white">{{ booking.from_location }} → {{ booking.to_location }}</p>
+            <p class="text-off-white">{{ booking.date }} at {{ booking.time }}</p>
+            <p class="text-gold">Total Amount: ₹{{ "%.2f"|format(booking.total_amount) }}</p>
+        </div>
+        
+        <div class="qr-code">
+            <img src="{{ url_for('static', filename='qr.png') }}" alt="Payment QR Code" style="width: 100%;">
+        </div>
+        
+        <div class="text-left" style="max-width: 600px; margin: 0 auto;">
+            <h4 class="text-gold mb-3">Payment Instructions:</h4>
+            <ol class="text-off-white">
+                <li>Scan the QR code above using any UPI app</li>
+                <li>Pay the amount: ₹{{ "%.2f"|format(booking.total_amount) }}</li>
+                <li>After payment, enter your transaction ID below</li>
+                <li>Optionally upload a payment screenshot</li>
+                <li>Submit for verification by the driver</li>
+            </ol>
+        </div>
+        
+        <form method="POST" action="{{ url_for('process_payment', ride_id=booking.ride_id) }}" enctype="multipart/form-data" class="mt-4">
+            <div class="form-group">
+                <label for="transaction_id" class="form-label">Transaction ID *</label>
+                <input type="text" id="transaction_id" name="transaction_id" class="form-control" placeholder="Enter your UPI transaction ID" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="payment_screenshot" class="form-label">Payment Screenshot (Optional)</label>
+                <input type="file" id="payment_screenshot" name="payment_screenshot" class="form-control" accept="image/*">
+                <small class="text-muted">Upload a screenshot of your payment for faster verification</small>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Submit Payment</button>
+        </form>
+        
+        <div class="alert alert-error mt-4">
+            <strong>Note:</strong> Your seat allocation will be "Pending" until the driver verifies your payment. 
+            Seat numbers are assigned automatically 1 hour before the ride time.
+        </div>
+    </div>
+</div>
+{% endblock %}

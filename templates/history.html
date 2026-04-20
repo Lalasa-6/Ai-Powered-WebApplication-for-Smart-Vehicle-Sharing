@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}History - Ridezipp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="text-gold mb-4">Your Ride History</h2>
+    
+    <!-- Booked Rides Section -->
+    <div class="history-section">
+        <h3 class="section-title">Rides You Booked</h3>
+        {% if booked_rides %}
+            {% for booking in booked_rides %}
+                <div class="history-item">
+                    <div class="ride-header">
+                        <div>
+                            <div class="ride-route">{{ booking.from_location }} → {{ booking.to_location }}</div>
+                            <div class="text-muted">Driver: {{ booking.driver_name }}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="ride-price">₹{{ "%.2f"|format(booking.total_amount) }}</div>
+                            <div class="text-muted">{{ booking.date }} at {{ booking.time }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="ride-details">
+                        <div class="ride-detail">
+                            <div class="ride-detail-label">Passengers</div>
+                            <div class="ride-detail-value">{{ booking.passengers_count }}</div>
+                        </div>
+                        <div class="ride-detail">
+                            <div class="ride-detail-label">Seat Numbers</div>
+                            <div class="ride-detail-value">{{ booking.seat_numbers }}</div>
+                        </div>
+                        <div class="ride-detail">
+                            <div class="ride-detail-label">Payment Status</div>
+                            <div class="ride-detail-value">{{ booking.payment_status }}</div>
+                        </div>
+                        <div class="ride-detail">
+                            <div class="ride-detail-label">Booking Status</div>
+                            <div class="ride-detail-value">{{ booking.status }}</div>
+                        </div>
+                        <div class="ride-detail">
+                            <div class="ride-detail-label">Actions</div>
+                            <div class="ride-detail-value">
+                                {% if booking.status != 'Cancelled' and booking.status != 'Ride Cancelled' %}
+                                    <a href="{{ url_for('cancel_booking', booking_id=booking.id) }}" class="btn btn-secondary btn-sm">Cancel Booking</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="card text-center">
+                <p class="text-off-white">You haven't booked any rides yet.</p>
+                <a href="{{ url_for('home') }}" class="btn btn-secondary mt-3">Find a Ride</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Created Rides Section -->
+    <div class="history-section">
+        <h3 class="section-title">Rides You Created</h3>
+        {% if created_rides %}
+            {% for ride in created_rides %}
+                <div class="history-item">
+                    <div class="ride-header">
+                        <div>
+                            <div class="ride-route">{{ ride.from_location }} → {{ ride.to_location }}</div>
+                            <div class="text-muted">Vehicle: {{ ride.vehicle_type }}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="ride-price">₹{{ "%.2f"|format(ride.price_per_seat) }}/seat</div>
+                            <div class="text-muted">{{ ride.date }} at {{ ride.time }}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="ride-details">
+                        <div class="ride-detail">
+                            <div class="ride-detail-label">Total Seats</div>
+                            <div class="ride-detail-value">{{ ride.total_seats }}</div>
+                        </div>
+                        <div class="ride-detail">
+                            <div class="ride-detail-label">Available Seats</div>
+                            <div class="ride-detail-value">{{ ride.available_seats }}</div>
+                        </div>
+                        <div class="ride-detail">
+                            <div class="ride-detail-label">Confirmed Bookings</div>
+                            <div class="ride-detail-value">{{ ride.confirmed_bookings }}</div>
+                        </div>
+                        <div class="ride-detail">
+                            <div class="ride-detail-label">Manage</div>
+                            <div class="ride-detail-value">
+                                {% if ride.status != 'Cancelled' %}
+                                    <a href="{{ url_for('cancel_ride', ride_id=ride.id) }}" class="btn btn-secondary btn-sm">Cancel Ride</a>
+                                {% endif %}
+                                {% if ride.available_seats < ride.total_seats %}
+                                    <a href="{{ url_for('manage_bookings', ride_id=ride.id) }}" class="btn btn-secondary btn-sm">View Bookings</a>
+                                {% else %}
+                                    <span class="text-muted">No bookings yet</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="card text-center">
+                <p class="text-off-white">You haven't created any rides yet.</p>
+                <a href="{{ url_for('create_ride_page') }}" class="btn btn-primary mt-3">Create a Ride</a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Rewards Summary -->
+    <div class="rewards-summary">
+        <h3 class="text-gold">Total Reward Points</h3>
+        <div class="total-points">{{ total_rewards }}</div>
+        <p class="text-off-white">Points earned from your rides</p>
+        <a href="{{ url_for('rewards') }}" class="btn btn-secondary mt-3">View Rewards Details</a>
+    </div>
+</div>
+{% endblock %}

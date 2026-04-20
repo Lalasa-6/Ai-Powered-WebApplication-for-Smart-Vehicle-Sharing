@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Withdraw Funds - Ridezipp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2 class="text-center text-gold mb-4">Withdraw Funds to Bank</h2>
+        
+        <div class="mb-4">
+            <h3 class="text-gold">Available Reward Points</h3>
+            <div class="text-center" style="font-size: 2rem; color: #FFD479; font-weight: bold;">{{ available_points }}</div>
+            <p class="text-center text-off-white">points (₹{{ available_points }})</p>
+        </div>
+        
+        <div class="alert alert-success">
+            <h4 class="text-gold mb-3">Withdrawal Information</h4>
+            <ul class="text-off-white">
+                <li>1 reward point = ₹1</li>
+                <li>Minimum withdrawal: 100 points</li>
+                <li>Processing time: 24 hours</li>
+                <li>Amount will be transferred to your bank account</li>
+                <li>You will receive a confirmation message</li>
+            </ul>
+        </div>
+        
+        <form method="POST" action="{{ url_for('withdraw_funds') }}">
+            <div class="form-group">
+                <label for="points" class="form-label">Points to Withdraw</label>
+                <input type="number" id="points" name="points" class="form-control" placeholder="Enter points to withdraw" min="100" max="{{ available_points }}" required>
+                <small class="text-muted">Minimum: 100 points, Maximum: {{ available_points }} points</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="account_holder" class="form-label">Account Holder Name</label>
+                <input type="text" id="account_holder" name="account_holder" class="form-control" placeholder="Enter account holder name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="bank_account" class="form-label">Bank Account Number</label>
+                <input type="text" id="bank_account" name="bank_account" class="form-control" placeholder="Enter bank account number" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="ifsc_code" class="form-label">IFSC Code</label>
+                <input type="text" id="ifsc_code" name="ifsc_code" class="form-control" placeholder="Enter IFSC code" required>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-gold">You will receive: ₹<span id="withdrawalAmount">0</span></p>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Withdraw Funds</button>
+        </form>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('rewards') }}" class="btn btn-secondary">Back to Rewards</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('points').addEventListener('input', function() {
+        const points = parseInt(this.value) || 0;
+        document.getElementById('withdrawalAmount').textContent = points;
+    });
+</script>
+{% endblock %}

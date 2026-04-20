@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Ridezipp{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="profile-header">
+        <img src="{{ url_for('static', filename='uploads/' + user.profile_picture) }}" alt="Profile Picture" class="profile-avatar">
+        <h2 class="text-gold">{{ user.full_name }}</h2>
+        <p class="text-off-white">@{{ user.username }}</p>
+        <div class="text-gold mt-2">Reward Points: {{ user.reward_points or 0 }}</div>
+    </div>
+    
+    <div class="profile-info">
+        <h3 class="text-gold mb-4">Profile Information</h3>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-label">Full Name</div>
+                <div class="info-value">{{ user.full_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Username</div>
+                <div class="info-value">{{ user.username }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Email</div>
+                <div class="info-value">{{ user.email }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Phone Number</div>
+                <div class="info-value">{{ user.phone_number }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Age</div>
+                <div class="info-value">{{ user.age }}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Gender</div>
+                <div class="info-value">{{ user.gender.title() }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
